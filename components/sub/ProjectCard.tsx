@@ -4,7 +4,14 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-const ProjectCard = ({ src, title, description, liveDemo }) => {
+type ProjectCardProps = {
+  src: string;
+  title: string;
+  description: string;
+  liveDemo?: string; // optional
+};
+
+const ProjectCard = ({ src, title, description, liveDemo }: ProjectCardProps) => {
   return (
     <motion.div
       whileHover={{
@@ -15,7 +22,6 @@ const ProjectCard = ({ src, title, description, liveDemo }) => {
       transition={{ duration: 0.3 }}
       className="bg-transparent border border-white/20 rounded-xl overflow-hidden flex flex-col h-full relative cursor-pointer backdrop-blur-md"
     >
-     
       <motion.div
         className="w-full h-48 relative overflow-hidden"
         whileHover={{ scale: 1.1 }}
@@ -27,7 +33,6 @@ const ProjectCard = ({ src, title, description, liveDemo }) => {
           fill
           className="object-cover"
         />
-       
         <motion.div
           className="absolute top-0 left-0 w-full h-full bg-black/10 opacity-0"
           whileHover={{ opacity: 0.3 }}
@@ -35,7 +40,6 @@ const ProjectCard = ({ src, title, description, liveDemo }) => {
         />
       </motion.div>
 
-     
       <div className="p-5 flex flex-col flex-1 relative z-10">
         <h3 className="text-xl font-bold text-white mb-2">{title}</h3>
         <p className="text-gray-300 text-sm flex-1">{description}</p>
@@ -51,7 +55,6 @@ const ProjectCard = ({ src, title, description, liveDemo }) => {
         )}
       </div>
 
-     
       <motion.div
         className="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-purple-600/10 to-transparent opacity-0 rounded-xl"
         whileHover={{ opacity: 1 }}
